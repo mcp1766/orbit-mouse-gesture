@@ -1,0 +1,12 @@
+[repository]
+name = "orbit-mouse-gesture"
+authors = ["MCP"]
+
+[orbit_mouse_gesture]
+description = "Free tiled window dragging and resizing for Orbit"
+authors = ["MCP"]
+output = "build/orbit_mouse_gesture.so"
+build = [
+    "cmake -S . -B build",
+    "cmake --build build"
+]
