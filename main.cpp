@@ -93,11 +93,11 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
                         Desktop::View::WINDOW_ONLY
                     );
 
-                    if (!window || window->isFloating())
+                    if (!window)
                         return;
 
                     auto target = window->layoutTarget();
-                    if (!target || target->floating())
+                    if (!target)
                         return;
 
                     if (event.button == BTN_LEFT) {
@@ -130,7 +130,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
                         }
 
                         auto target = window->layoutTarget();
-                        if (!target || target->floating()) {
+                        if (!target) {
                             resetGesture(g_resize);
                             return;
                         }
@@ -162,7 +162,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
                     }
 
                     auto target = window->layoutTarget();
-                    if (!target || target->floating()) {
+                    if (!target) {
                         resetGesture(g_drag);
                         return;
                     }
